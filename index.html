@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPREME INVICTUS</title>
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: monospace;
+    background: black;
+    color: red;
+    overflow: hidden;
+}
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+.overlay {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box {
+    background: rgba(0,0,0,0.95);
+    border: 1px solid red;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 25px red;
+}
+.title {
+    font-size: 26px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 5px red; }
+    to { text-shadow: 0 0 20px red; }
+}
+.btn {
+    display: block;
+    margin: 12px auto;
+    padding: 15px;
+    background: red;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 80%;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: darkred;
+    transform: scale(1.05);
+}
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+}
+#passwordBox {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2;
+}
+#passwordBox input {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid red;
+    background: black;
+    color: red;
+    margin-bottom: 10px;
+}
+#passwordBox button {
+    padding: 10px 20px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="hackerCanvas"></canvas>
+
+<!-- MOT DE PASSE -->
+<div id="passwordBox">
+    <h2>🔐 ACCÈS SÉCURISÉ</h2>
+    <input type="password" id="passwordInput" placeholder="Mot de passe">
+    <button onclick="checkPassword()">Entrer</button>
+</div>
+
+<!-- CONTENU -->
+<div class="overlay" id="mainContent" style="display:none;">
+<div class="box">
+
+<div class="title">SUPREME INVICTUS ⚠️</div>
+
+<!-- Boutons signalement -->
+<div class="btn" onclick="sendToSupport(1)">⚙️ CELLULE JURIDIQUE</div>
+<div class="btn" onclick="sendToSupport(2)">⚠️ UNITÉ DE SURVEILLANCE</div>
+<div class="btn" onclick="sendToSupport(3)">🚨 ALERTE PRIORITAIRE</div>
+<div class="btn" onclick="sendToSupport(4)">🔒 BRIGADE ANTI-HARCÈLEMENT</div>
+
+<!-- Développeur + groupe -->
+<div class="btn" onclick="contactDev()">👨‍💻 DÉVELOPPEUR</div>
+<div class="btn" onclick="openGroup()">👥 GROUPE OFFICIEL</div>
+
+<div class="footer">© 2026 - Interface sécurisée</div>
+
+</div>
+</div>
+
+<!-- SONS -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// MOT DE PASSE
+function checkPassword(){
+    if(document.getElementById('passwordInput').value === "Invictus2026"){
+        document.getElementById('passwordBox').style.display = "none";
+        document.getElementById('mainContent').style.display = "flex";
+        document.getElementById('bgMusic').play();
+    } else {
+        alert("Accès refusé");
+    }
+}
+
+// SON CLIC
+function playSound(){
+    document.getElementById("clickSound").play();
+}
+
+// SIGNALEMENT
+function sendToSupport(type){
+    playSound();
+    let msg = "";
+    if(type === 1){
+        msg = "Bonjour, je souhaite signaler un contenu potentiellement illégal circulant sur WhatsApp. Merci de vérifier ce compte et de prendre les mesures nécessaires.";
+    }
+    if(type === 2){
+        msg = "Bonjour, je souhaite signaler un compte suspect avec un comportement inhabituel pouvant être frauduleux. Merci d'analyser cette activité.";
+    }
+    if(type === 3){
+        msg = "Bonjour, je signale un utilisateur envoyant des messages menaçants. Une intervention rapide serait nécessaire pour assurer la sécurité.";
+    }
+    if(type === 4){
+        msg = "Bonjour, je souhaite signaler un cas de harcèlement répété via WhatsApp. Merci de prendre ce signalement au sérieux.";
+    }
+
+    // Gmail Web avec support WhatsApp
+    const gmailLink ="support@support.whatsapp.com"
+        + "&to=" + encodeURIComponent("support@support.whatsapp.com")
+        + "&su=" + encodeURIComponent("Signalement WhatsApp")
+        + "&body=" + encodeURIComponent(msg);
+    window.open(gmailLink, "_blank");
+}
+
+// DEVELOPPER
+function contactDev(){
+    playSound();
+    window.location.href = "https://wa.me/2250797193225";
+}
+
+// GROUPE OFFICIEL
+function openGroup(){
+    playSound();
+    window.location.href = "https://chat.whatsapp.com/DplMh1XWGau9G2Lrfah95U";
+}
+
+// EFFET HACKER
+const canvas = document.getElementById('hackerCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "SUPREME INVICTUS ";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x=0; x<columns; x++) drops[x] = Math.random()*canvas.height;
+
+function draw(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "lime";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i=0; i<drops.length; i++){
+        const text = letters.charAt(Math.floor(Math.random()*letters.length));
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
+            drops[i] = 0;
+        }
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 50);
+
+</script>
+
+</body>
+</html>
